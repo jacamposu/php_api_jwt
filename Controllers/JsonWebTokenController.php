@@ -27,6 +27,11 @@ class JsonWebTokenController // extends MainController
             $data = json_decode(file_get_contents("php://input"));
             $payload = [
                 'exp' => strtotime("now") + 3600,
+                'iat' => strtotime("now"),
+                'jti' => bin2hex(random_bytes(16)),
+                'iss' => 'php_api_jwt',
+                'aud' => 'portal clientes',
+                'nbf' => strtotime("now"),
                 'data' => $data
             ];
             $jwt = JWT::encode($payload, $this->_config->jwt->secret, 'HS256');
